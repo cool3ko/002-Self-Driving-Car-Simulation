@@ -10,6 +10,10 @@ obstacle course gets denser as the population improves.
 
 Code lives in [`self-driving-car/`](self-driving-car).
 
+<p align="center">
+  <img src="docs/screenshot.png" width="320" alt="Generation 1: a population of cars casting sensor rays down a three-lane road">
+</p>
+
 ## How it works
 
 - **Sensing**: each car casts 7 sensor rays out in a fan and measures how far each
@@ -38,12 +42,15 @@ can always be traced back to the course sequence that produced them.
 
 ```bash
 cd self-driving-car
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+
 python main.py                 # random seed, printed at startup
 python main.py --seed 12345    # reproducible course sequence
 python main.py --clear-logs    # wipe logs/training_log.csv before starting
 ```
 
-Requires Python 3 with `pygame` and `numpy` installed. Press **N** during a run to
+Requires Python 3.9+. Press **N** during a run to
 force-skip to the next generation.
 
 ## Training log & analysis
@@ -51,7 +58,16 @@ force-skip to the next generation.
 Every generation appends one row per car to `self-driving-car/logs/training_log.csv`
 (generation, fitness, distance, frames alive, speed stats, turning behaviour,
 damaged/finished flags, final position, and the course seed used). This is
-explored in `self-driving-car/logs/Data_analysis.ipynb`.
+explored in [`self-driving-car/logs/Data_analysis.ipynb`](self-driving-car/logs/Data_analysis.ipynb)
+(fitness and survival per generation, distance distributions, speed vs fitness).
+A sample log from a 16-generation run is included.
+
+<p align="center">
+  <img src="docs/fitness.png" width="560" alt="Mean and max fitness over 16 generations">
+</p>
+
+The best car reaches the goal from generation 1 onward, while mean fitness climbs and
+fluctuates as the course gets denser each generation.
 
 ## Project structure
 
@@ -66,4 +82,6 @@ self-driving-car/
   obstacle.py              - obstacle collision boxes
   utils.py                 - shared helpers
   logs/                     - training_log.csv + Data_analysis.ipynb
+  requirements.txt
+docs/                       - README images
 ```

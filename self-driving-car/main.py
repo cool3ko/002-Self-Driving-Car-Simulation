@@ -234,7 +234,10 @@ def main():
             obstacles = build_course(road, generation, course_seed)
             continue
 
-        offset_y = WINDOW_HEIGHT * 0.7 - best_car.y
+        # Follow the best car that's still driving, so the camera doesn't
+        # stay parked on a crashed leader while the rest of the field moves on
+        camera_car = max(active, key=lambda car: car.fitness)
+        offset_y = WINDOW_HEIGHT * 0.7 - camera_car.y
 
         window.fill((0, 0, 0))
         road.draw(window, offset_y)
